@@ -1,0 +1,1745 @@
+{
+  "schema_version": 1,
+  "software_target": "LS-PrePost",
+  "status_legend": {
+    "implemented": "Code exists; see native verification for supported build/data",
+    "native_tested": "Real applicable backend test (LS-PrePost, reader or PyDYNA); see verification scope, not whole-software certification",
+    "planned": "Not implemented; never route requests as if executable"
+  },
+  "capabilities": [
+    {
+      "id": "model.inspect",
+      "tool": "inspect_model",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11",
+        "local-Example2"
+      ],
+      "tested_profiles": [
+        "4.10",
+        "4.13"
+      ]
+    },
+    {
+      "id": "entities.nodes",
+      "tool": "list_nodes",
+      "status": "implemented",
+      "sources": [
+        "local-Example11"
+      ]
+    },
+    {
+      "id": "entities.parts",
+      "tool": "list_parts",
+      "status": "implemented",
+      "sources": [
+        "local-Example1"
+      ]
+    },
+    {
+      "id": "mesh.shell_plate",
+      "tool": "create_shell_plate",
+      "status": "native_tested",
+      "sources": [
+        "local-Example2"
+      ],
+      "tested_profiles": [
+        "4.10",
+        "4.13"
+      ]
+    },
+    {
+      "id": "results.nodal",
+      "tool": "extract_nodal_results",
+      "status": "native_tested",
+      "sources": [
+        "local-Example5",
+        "local-Example7"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "blocked_profiles": [
+        "older embedded Python vector ABI"
+      ]
+    },
+    {
+      "id": "results.history",
+      "tool": "extract_node_history",
+      "status": "native_tested",
+      "sources": [
+        "official-history-extraction"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "blocked_profiles": [
+        "older embedded Python vector ABI"
+      ],
+      "scope": "Visible 4.13.4 selected-node history -> scalar component CSVs -> relative displacement, two parameterized runs verified; original state restored/read back, selection/geometry/part visibility retained. FieldSpec included; max 100 curves, explicit units/time labels; not arbitrary gauge/stress or old ABI certification."
+    },
+    {
+      "id": "render.snapshot",
+      "tool": "render_snapshot",
+      "status": "native_tested",
+      "sources": [
+        "local-Example1"
+      ],
+      "tested_profiles": [
+        "4.10",
+        "4.13"
+      ]
+    },
+    {
+      "id": "results.binout",
+      "tool": "extract_binout_curve",
+      "status": "implemented",
+      "sources": [
+        "library-lasso"
+      ]
+    },
+    {
+      "id": "commands.search",
+      "tool": "search_commands",
+      "status": "implemented",
+      "sources": [
+        "library-cfile-support"
+      ]
+    },
+    {
+      "id": "geometry.repair",
+      "status": "planned",
+      "sources": [
+        "official-2026r1-guide"
+      ]
+    },
+    {
+      "id": "mesh.tetra_particles",
+      "status": "planned",
+      "sources": [
+        "extra-pycompact"
+      ]
+    },
+    {
+      "id": "mesh.sph_stl",
+      "status": "planned",
+      "sources": [
+        "extra-sphgen"
+      ]
+    },
+    {
+      "id": "model.material_boundary_contact",
+      "status": "planned",
+      "sources": [
+        "library-pydyna",
+        "SimAgentDev/Ansys-LSPP-AgentKit"
+      ]
+    },
+    {
+      "id": "results.stress_tensor",
+      "status": "native_tested",
+      "sources": [
+        "local-StressExtraction-solid",
+        "local-StressExtraction-shell"
+      ],
+      "tool": "extract_native_stress",
+      "tested_profiles": [
+        "4.8",
+        "4.10",
+        "4.13"
+      ],
+      "verification": "SCL six stresses checked against native Mises; explicit selection and tensor definitions; private result data excluded",
+      "gui_scope": "gui_session_action or GUI workflow uses current staged d3plot without path/reopen/new process. Visible 4.13.4 solid six-stress/Mises and native strain/plastic-strain exports verified; state/geometry/selection/part flags preserved. Shared parser/contracts. GUI completion uses embedded Python; streaming geometry/visibility digest plus selected-ID snapshot; per-request limits remain, no new shell/tshell certification.",
+      "validity_scope": "Explicit raw/alive; LASSO MDLOPT2 positive material code=present,0=deleted. Native values remain SCL; 4.13.4 solid deletion/blank/all-deleted/replay/maximum spot verification. Other domains, media and old-build validity not certified. See docs/archive/2026-10/RESULT_VALIDITY.md.",
+      "native_point_scope": "Native solid2..8 reject before dispatch after visible4.13.4 returned point1 for point8. Native default/point1 and shell selectors remain; see docs/archive/2026-10/RESULT_VALIDITY.md. No silent reader fallback.",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "results.fragments",
+      "status": "planned",
+      "sources": [
+        "guide-fragments"
+      ]
+    },
+    {
+      "id": "results.virtual_gauge",
+      "status": "planned",
+      "sources": [
+        "guide-vsg"
+      ]
+    },
+    {
+      "id": "session.live",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface"
+      ],
+      "tool": "start_gui_session",
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Owned GUI, checkpoints, finite command requests; see docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "solver.run",
+      "status": "planned",
+      "sources": [
+        "library-pydyna",
+        "LLK-LL/K-agent"
+      ]
+    },
+    {
+      "id": "native.scl_inventory",
+      "tool": "inspect_d3plot_scl",
+      "status": "native_tested",
+      "tested_profiles": [
+        "4.8"
+      ],
+      "sources": [
+        "official-scl-rev11"
+      ],
+      "limits": "256 MiB / 1000 staged files"
+    },
+    {
+      "id": "results.lasso_nodal",
+      "tool": "extract_d3plot_nodal",
+      "status": "native_tested",
+      "sources": [
+        "library-lasso"
+      ],
+      "verification": "Real local file + LS-Reader and native 4.13 comparison; lasso-python 2.0.4"
+    },
+    {
+      "id": "results.lsreader",
+      "tool": "extract_lsreader_nodal",
+      "status": "native_tested",
+      "sources": [
+        "lsreader-local-sdk"
+      ],
+      "verification": "ABI-isolated local reader + cross-reader displacement check"
+    },
+    {
+      "id": "deck.inspect",
+      "tool": "inspect_keyword_deck",
+      "status": "native_tested",
+      "sources": [
+        "library-pydyna"
+      ],
+      "verification": "PyDYNA 0.12.1 parser, no solver"
+    },
+    {
+      "id": "deck.elastic_fragment",
+      "tool": "create_elastic_material",
+      "status": "native_tested",
+      "sources": [
+        "library-pydyna"
+      ],
+      "verification": "Export and reimport fields, no solver"
+    },
+    {
+      "id": "deck.elastic_update",
+      "tool": "update_elastic_material",
+      "status": "native_tested",
+      "sources": [
+        "library-pydyna"
+      ],
+      "verification": "Standalone deck only; original file preserved"
+    },
+    {
+      "id": "workflow.search",
+      "tool": "search_workflows",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ]
+    },
+    {
+      "id": "mesh.solid_box",
+      "tool": "create_solid_box",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.10",
+        "4.13"
+      ]
+    },
+    {
+      "id": "mesh.translate_nodes",
+      "tool": "translate_mesh_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "mesh.move_elements",
+      "tool": "move_elements_to_part",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "mesh.shell_extrusion",
+      "tool": "extrude_shell_part",
+      "status": "native_tested",
+      "sources": [
+        "local-Example10"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "deck.tensile_plate",
+      "tool": "create_tensile_shell_plate",
+      "status": "native_tested",
+      "sources": [
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "deck.node_set_box",
+      "tool": "create_node_set_by_box",
+      "status": "native_tested",
+      "sources": [
+        "library-pydyna"
+      ]
+    },
+    {
+      "id": "deck.reference_check",
+      "tool": "validate_model_references",
+      "status": "implemented",
+      "sources": [
+        "library-pydyna"
+      ]
+    },
+    {
+      "id": "results.native_fields",
+      "tool": "extract_native_fields",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "gui_scope": "gui_session_action or GUI workflow uses current staged d3plot without path/reopen/new process. Visible 4.13.4 solid six-stress/Mises and native strain/plastic-strain exports verified; state/geometry/selection/part flags preserved. Shared parser/contracts. GUI completion uses embedded Python; streaming geometry/visibility digest plus selected-ID snapshot; per-request limits remain, no new shell/tshell certification.",
+      "validity_scope": "Explicit raw/alive; LASSO MDLOPT2 positive material code=present,0=deleted. Native values remain SCL; 4.13.4 solid deletion/blank/all-deleted/replay/maximum spot verification. Other domains, media and old-build validity not certified. See docs/archive/2026-10/RESULT_VALIDITY.md.",
+      "native_point_scope": "Native solid2..8 reject before dispatch after visible4.13.4 returned point1 for point8. Native default/point1 and shell selectors remain; see docs/archive/2026-10/RESULT_VALIDITY.md. No silent reader fallback.",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "results.native_ascii",
+      "tool": "extract_native_ascii_curve",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "results.native_binout",
+      "tool": "extract_native_binout_curve",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI (MATSUM/new session route)",
+        "4.13 historical batch NODOUT/GLSTAT scope"
+      ],
+      "scope": "Single-file native SCLBinout:NODOUT components,GLSTAT energies,MATSUM energy/eroded energy/mass/momentum/rigid-body velocity. Explicit session_id reuses current GUI; workflow session routes here.11 MATSUM fields*101states at stored ID1500 match LASSO exactly in official fixture;missing ID/absent hourglass reject. ID1501 energy-overlay explicit-dependency replay passed. Same-GUI GLSTAT101/NODOUT1001 point checks passed. Source units/model correspondence not inferred;no MPP fragments or universal branch/build coverage."
+    },
+    {
+      "id": "results.native_acceptance",
+      "tool": "native_postprocess_case",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ]
+    },
+    {
+      "id": "results.invariants",
+      "tool": "compute_stress_invariants",
+      "status": "implemented",
+      "sources": [
+        "local-StressExtraction-solid"
+      ]
+    },
+    {
+      "id": "results.field_inventory",
+      "tool": "inspect_result_fields",
+      "status": "native_tested",
+      "sources": [
+        "library-lasso"
+      ]
+    },
+    {
+      "id": "results.reader_fields",
+      "tool": "extract_d3plot_field",
+      "status": "native_tested",
+      "sources": [
+        "library-lasso"
+      ],
+      "validity_scope": "Explicit raw/alive; LASSO MDLOPT2 positive material code=present,0=deleted. Native values remain SCL; 4.13.4 solid deletion/blank/all-deleted/replay/maximum spot verification. Other domains, media and old-build validity not certified. See docs/archive/2026-10/RESULT_VALIDITY.md."
+    },
+    {
+      "id": "results.reader_stress",
+      "tool": "extract_d3plot_stress",
+      "status": "native_tested",
+      "sources": [
+        "library-lasso"
+      ],
+      "validity_scope": "Explicit raw/alive; LASSO MDLOPT2 positive material code=present,0=deleted. Native values remain SCL; 4.13.4 solid deletion/blank/all-deleted/replay/maximum spot verification. Other domains, media and old-build validity not certified. See docs/archive/2026-10/RESULT_VALIDITY.md."
+    },
+    {
+      "id": "results.binout_variable",
+      "tool": "inspect_binout_variable",
+      "status": "implemented",
+      "sources": [
+        "library-lasso"
+      ]
+    },
+    {
+      "id": "results.binout_table",
+      "tool": "extract_binout_table",
+      "status": "native_tested",
+      "sources": [
+        "library-lasso"
+      ]
+    },
+    {
+      "id": "results.numeric_ascii",
+      "tool": "extract_ascii_curve",
+      "status": "implemented",
+      "sources": [
+        "official-history-extraction"
+      ]
+    },
+    {
+      "id": "results.curve_math",
+      "tool": "process_curve",
+      "status": "implemented",
+      "sources": [
+        "official-history-extraction"
+      ]
+    },
+    {
+      "id": "pydyna.catalog",
+      "tool": "list_pydyna_keywords",
+      "status": "implemented",
+      "sources": [
+        "pydyna-official-docs"
+      ]
+    },
+    {
+      "id": "pydyna.schema",
+      "tool": "describe_pydyna_keyword",
+      "status": "implemented",
+      "sources": [
+        "pydyna-official-docs"
+      ]
+    },
+    {
+      "id": "pydyna.compose",
+      "tool": "compose_keyword_deck",
+      "status": "implemented",
+      "sources": [
+        "pydyna-official-docs"
+      ]
+    },
+    {
+      "id": "pydyna.update_fields",
+      "tool": "update_keyword_fields",
+      "status": "implemented",
+      "sources": [
+        "pydyna-official-docs"
+      ]
+    },
+    {
+      "id": "pydyna.update_table_row",
+      "tool": "update_keyword_table_row",
+      "status": "implemented",
+      "sources": [
+        "pydyna-official-docs"
+      ]
+    },
+    {
+      "id": "automation.show_gui_session",
+      "tool": "show_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.list_installations",
+      "tool": "list_installations",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.run_on_version",
+      "tool": "run_on_version",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.probe_environment",
+      "tool": "probe_environment",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.probe_scl",
+      "tool": "probe_scl",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.get_element_connectivity",
+      "tool": "get_element_connectivity",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.export_keyword",
+      "tool": "export_keyword",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.measure_parts",
+      "tool": "measure_parts",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.read_job",
+      "tool": "read_job",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.list_jobs",
+      "tool": "list_jobs",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.inspect_binout",
+      "tool": "inspect_binout",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.inspect_d3plot_database",
+      "tool": "inspect_d3plot_database",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.inspect_lsreader",
+      "tool": "inspect_lsreader",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.create_solid_sphere",
+      "tool": "create_solid_sphere",
+      "status": "native_tested",
+      "sources": [
+        "local-custom-01"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.rotate_mesh_nodes",
+      "tool": "rotate_mesh_nodes",
+      "status": "native_tested",
+      "sources": [
+        "local-custom-02"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.inspect_gui_session",
+      "tool": "inspect_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Metadata by default; include_models=True reads owned native Model Selection row indexes, display labels and paths. Unique-source active-row candidate only. Opens/leaves panel; verifies active counters/Part IDs/state/source. Windows x64, <=256 rows, bounded text. No general model mutation interface.",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "model_inventory_validation": "4.13.4 visible maximized synthetic inventory 1->3->2->1 passed. After initial removal, display2/3 differs from rows1/2; model select2 activates second source and model remove3 removes it. Source bytes unchanged. Old versions/headless/duplicate-label mutations/forced-hang allocation cleanup unverified."
+    },
+    {
+      "id": "automation.list_gui_sessions",
+      "tool": "list_gui_sessions",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.open_in_gui_session",
+      "tool": "open_in_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.gui_session_action",
+      "tool": "gui_session_action",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.checkpoint_gui_session",
+      "tool": "checkpoint_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "recovery_scope": "Visible4.13.4 actual late completion, uncertain command/host validation separation, checkpoint preservation, exact owned-process termination/restart and replacement reuse verified. Saved model/source only; arbitrary GUI state and full workflow continuation remain. docs/archive/2026-10/SESSION_RECOVERY.md"
+    },
+    {
+      "id": "automation.restore_gui_checkpoint",
+      "tool": "restore_gui_checkpoint",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "reset_recovery_scope": "Visible4.13.4 reset distinguishes prior explicit-undo checkpoint from new active empty restart baseline. Zero-node material cards are saved; late-reset source setup covered; new save/open supersedes baseline. Native96-node reset/restart->0,two-material undo and later node301 recovery passed. Default trusted restore uses file-bound empty expectation;not full resident-model unload or in-flight crash certification."
+    },
+    {
+      "id": "automation.recover_gui_session",
+      "tool": "recover_gui_session",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "recovery_scope": "Visible4.13.4 actual late completion, uncertain command/host validation separation, checkpoint preservation, exact owned-process termination/restart and replacement reuse verified. Saved model/source only; arbitrary GUI state and full workflow continuation remain. docs/archive/2026-10/SESSION_RECOVERY.md"
+    },
+    {
+      "id": "automation.reset_gui_session",
+      "tool": "reset_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "reset_recovery_scope": "Visible4.13.4 reset distinguishes prior explicit-undo checkpoint from new active empty restart baseline. Zero-node material cards are saved; late-reset source setup covered; new save/open supersedes baseline. Native96-node reset/restart->0,two-material undo and later node301 recovery passed. Default trusted restore uses file-bound empty expectation;not full resident-model unload or in-flight crash certification."
+    },
+    {
+      "id": "automation.close_gui_session",
+      "tool": "close_gui_session",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.set_gui_display",
+      "tool": "set_gui_display",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Standard view/display options plus native absolute zoom_scale/pan_xy and ordered incremental X/Y/Z view rotations. Visible4.13.4 synthetic keyword and representative d3plot checks cover pixel-exact absolute-setting repetition, inverse-rotation raster tolerance, geometry/state/part preservation and changed-zoom managed replay. Last rotation increment remains. Numeric camera matrices, managed bookmarks, arbitrary pivots and selected-only fit are not certified. See docs/archive/2026-10/GUI_CAMERA.md.",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.set_gui_part_visibility",
+      "tool": "set_gui_part_visibility",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.control_gui_animation",
+      "tool": "control_gui_animation",
+      "status": "implemented",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Command submission implemented; visual playback/end-state acceptance pending"
+    },
+    {
+      "id": "automation.list_installation_assets",
+      "tool": "list_installation_assets",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "local installed-file parsing; not GUI execution"
+    },
+    {
+      "id": "automation.describe_installed_template",
+      "tool": "describe_installed_template",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "local installed-file parsing; not GUI execution"
+    },
+    {
+      "id": "automation.apply_keyword_filter",
+      "tool": "apply_keyword_filter",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "local installed-file parsing; not GUI execution"
+    },
+    {
+      "id": "automation.instantiate_installed_template",
+      "tool": "instantiate_installed_template",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "7/7 parameter expansion/native nonempty mesh load; no per-card/SALE-generation/solver validation",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.inspect_mesh_quality",
+      "tool": "inspect_mesh_quality",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "pydyna+geometry-math; optional native reopen"
+    },
+    {
+      "id": "automation.transform_mesh_deck",
+      "tool": "transform_mesh_deck",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "pydyna+geometry-math; optional native reopen"
+    },
+    {
+      "id": "automation.merge_duplicate_mesh_nodes",
+      "tool": "merge_duplicate_mesh_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "backend": "pydyna+geometry-math; optional native reopen"
+    },
+    {
+      "id": "automation.build_tensile_curves",
+      "tool": "build_tensile_curves",
+      "status": "native_tested",
+      "sources": [
+        "tutorial-crossplot"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.combine_history_curves",
+      "tool": "combine_history_curves",
+      "status": "implemented",
+      "sources": [
+        "tutorial-crossplot"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "unit_scope": "Optional per-source time/value units converted before alignment. Legacy calls explicitly mark shared units as assumed/unverified."
+    },
+    {
+      "id": "automation.assess_energy_balance",
+      "tool": "assess_energy_balance",
+      "status": "implemented",
+      "sources": [
+        "tutorial-crossplot"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md"
+    },
+    {
+      "id": "automation.native_tensile_postprocess",
+      "tool": "native_tensile_postprocess",
+      "status": "native_tested",
+      "sources": [
+        "tutorial-crossplot"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.native_energy_postprocess",
+      "tool": "native_energy_postprocess",
+      "status": "native_tested",
+      "sources": [
+        "tutorial-crossplot"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.create_workflow",
+      "tool": "create_workflow",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.run_workflow",
+      "tool": "run_workflow",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ]
+    },
+    {
+      "id": "automation.start_session_recording",
+      "tool": "start_session_recording",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "zero_entity_baseline_scope": "Native zero-node/element keyword checkpoint plus explicit initial_expected_empty recorded/preserved/replayed.4.13.4 material-only source,changed node IDs and distractor removal in active model passed;old curve-recording regression passed. Not all-model unloading,legacy recording migration certification. File-bound zero-checkpoint restart now separately verified for controlled idle-process exits."
+    },
+    {
+      "id": "automation.stop_session_recording",
+      "tool": "stop_session_recording",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "dependency_scope": "Typed workflows preserve explicit result/artifact links and include file/engineering steps; reparameterized selected IDs drove fresh native curves and subtraction in visible 4.13.4. No equal-value inference or arbitrary manual/file-call capture; unresolved dependencies require review.",
+      "zero_entity_baseline_scope": "Native zero-node/element keyword checkpoint plus explicit initial_expected_empty recorded/preserved/replayed.4.13.4 material-only source,changed node IDs and distractor removal in active model passed;old curve-recording regression passed. Not all-model unloading,legacy recording migration certification. File-bound zero-checkpoint restart now separately verified for controlled idle-process exits."
+    },
+    {
+      "id": "automation.parameterize_workflow",
+      "tool": "parameterize_workflow",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "Bounded workflow; backend and validation limits in docs/archive/2026-10/WORKFLOWS_v0.3.md",
+      "tested_profiles": [
+        "4.13.4 Windows; operation-specific backend"
+      ],
+      "zero_entity_baseline_scope": "Native zero-node/element keyword checkpoint plus explicit initial_expected_empty recorded/preserved/replayed.4.13.4 material-only source,changed node IDs and distractor removal in active model passed;old curve-recording regression passed. Not all-model unloading,legacy recording migration certification. File-bound zero-checkpoint restart now separately verified for controlled idle-process exits."
+    },
+    {
+      "id": "automation.import_command_recording",
+      "tool": "import_command_recording",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "13-step raw cfile to typed selection/buffer/translation/normals/shell-quality replay verified; explicit model-index mapping required; unknown commands still block",
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ]
+    },
+    {
+      "id": "programs.prepare_native_program",
+      "tool": "prepare_native_program",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface",
+        "official-scl-rev11",
+        "local-advanced-2020r1-native-macros"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Exact source preparation/native execution or macro replay; see docs/archive/2026-10/NATIVE_PROGRAMS.md for per-language version matrix and verification limits",
+      "bundle_scope": "Explicit dependency snapshot/hashes/relative layout; native child-script references/cycles checked. Visible4.13.4 nested cfiles, SCL data, Python module refresh and frozen macro parameter replay verified. No general include/import inference, global macro-menu/shortcut certification or old/headless bundle certification. docs/archive/2026-10/PROGRAM_BUNDLES.md",
+      "native_macro_scope": "language=macro: selected *macro block, literal numeric defaults, &name/&{name} and n/e/p positive-user-ID bindings compile to cfile; preserves source.mac and bound.mac. Same-GUI4.13.4 node101->103 selection/geometry/source hash checks passed. No general expressions, interactive picking, pauses, native menu/shortcut installation or old/headless certification."
+    },
+    {
+      "id": "programs.execute_native_program",
+      "tool": "execute_native_program",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface",
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Exact source preparation/native execution or macro replay; see docs/archive/2026-10/NATIVE_PROGRAMS.md for per-language version matrix and verification limits",
+      "bundle_scope": "Explicit dependency snapshot/hashes/relative layout; native child-script references/cycles checked. Visible4.13.4 nested cfiles, SCL data, Python module refresh and frozen macro parameter replay verified. No general include/import inference, global macro-menu/shortcut certification or old/headless bundle certification. docs/archive/2026-10/PROGRAM_BUNDLES.md"
+    },
+    {
+      "id": "programs.execute_gui_command",
+      "tool": "execute_gui_command",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface",
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Exact source preparation/native execution or macro replay; see docs/archive/2026-10/NATIVE_PROGRAMS.md for per-language version matrix and verification limits"
+    },
+    {
+      "id": "programs.create_native_macro",
+      "tool": "create_native_macro",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface",
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Exact source preparation/native execution or macro replay; see docs/archive/2026-10/NATIVE_PROGRAMS.md for per-language version matrix and verification limits",
+      "bundle_scope": "Explicit dependency snapshot/hashes/relative layout; native child-script references/cycles checked. Visible4.13.4 nested cfiles, SCL data, Python module refresh and frozen macro parameter replay verified. No general include/import inference, global macro-menu/shortcut certification or old/headless bundle certification. docs/archive/2026-10/PROGRAM_BUNDLES.md"
+    },
+    {
+      "id": "programs.run_native_macro",
+      "tool": "run_native_macro",
+      "status": "native_tested",
+      "sources": [
+        "official-command-interface",
+        "official-scl-rev11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows"
+      ],
+      "scope": "Exact source preparation/native execution or macro replay; see docs/archive/2026-10/NATIVE_PROGRAMS.md for per-language version matrix and verification limits",
+      "bundle_scope": "Explicit dependency snapshot/hashes/relative layout; native child-script references/cycles checked. Visible4.13.4 nested cfiles, SCL data, Python module refresh and frozen macro parameter replay verified. No general include/import inference, global macro-menu/shortcut certification or old/headless bundle certification. docs/archive/2026-10/PROGRAM_BUNDLES.md"
+    },
+    {
+      "id": "gui_mesh.inspect_gui_mesh",
+      "tool": "inspect_gui_mesh",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native keyword/result reference mesh. Legacy full snapshot retains20000 bound; explicit entity_type pages materialize only requested coordinates/connectivity with limit1..5000. Private solid-only model over300000elements passed first/middle/last node+solid pages in keyword and d3plot. No cross-call atomicity or large-model edit certification; see docs/archive/2026-10/MODEL_SCALE.md."
+    },
+    {
+      "id": "gui_mesh.inspect_gui_mesh_quality",
+      "tool": "inspect_gui_mesh_quality",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native GUI readback + geometry math; not full native Model Checking"
+    },
+    {
+      "id": "gui_mesh.merge_gui_duplicate_nodes",
+      "tool": "merge_gui_duplicate_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native DupNode; 5 to 4 nodes verified; broader keyword references remain separate"
+    },
+    {
+      "id": "gui_mesh.reverse_gui_shell_normals",
+      "tool": "reverse_gui_shell_normals",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native standard Tri3/Quad4 all/explicit normal reversal with complete streamed cyclic-orientation, coordinate, unselected-connectivity, part-membership and visibility preservation; no global20000 snapshot.100000native-shell double/full/partial reversal and normalized save/reopen passed. Automatic seed/outward unification, thick shells, material axes and all keyword references remain outside scope."
+    },
+    {
+      "id": "gui_mesh.translate_gui_nodes",
+      "tool": "translate_gui_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Selected nodes moved in the SAME visible GUI, unselected coordinates checked. Complete streamed topology/unrequested-coordinate digests plus requested coordinates; no global20000 bound.100000native-shell and over300000private-solid edit/save/reopen passed. Explicit request limit10000nodes; keyword references/quality remain separate."
+    },
+    {
+      "id": "gui_mesh.rotate_gui_nodes",
+      "tool": "rotate_gui_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Same visible GUI; global Z-axis synthetic case tested; all coordinates checked. Complete streamed topology/unrequested-coordinate digests plus requested coordinates; no global20000 bound.100000native-shell and over300000private-solid edit/save/reopen passed. Explicit request limit10000nodes; keyword references/quality remain separate."
+    },
+    {
+      "id": "gui_mesh.create_gui_nodes",
+      "tool": "create_gui_nodes",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native keyword import of explicit new nodes; existing mesh verified unchanged"
+    },
+    {
+      "id": "gui_mesh.create_gui_elements",
+      "tool": "create_gui_elements",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native quad/tri shell import retained. 4.13.4 shared-face Hex8 creation now verified: native box + four new nodes + adjacent hex, exact connectivity/part membership, geometric quality, native save/reopen; inverted hex rejected before import. No native solid Model Checking, material/contact or solver certification."
+    },
+    {
+      "id": "gui_mesh.restart_gui_session",
+      "tool": "restart_gui_session",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-Example11"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Exited process checkpoint recovery; no uncertain operation replay",
+      "recovery_scope": "Visible4.13.4 actual late completion, uncertain command/host validation separation, checkpoint preservation, exact owned-process termination/restart and replacement reuse verified. Saved model/source only; arbitrary GUI state and full workflow continuation remain. docs/archive/2026-10/SESSION_RECOVERY.md",
+      "checkpoint_context_scope": "File-bound native keyword inventory sidecars validate owner/hash and determine zero-entity expectation before replacement launch.4.13.4 two controlled idle owned-process exits verified:material-only checkpoint restored,unsaved8-node/1-solid mesh excluded,repeat restart reuses child,newer nonempty child checkpoint retained. No in-flight crash/full scene/all-model lifecycle certification;legacy missing-sidecar keeps nonempty rule.",
+      "reset_recovery_scope": "Visible4.13.4 reset distinguishes prior explicit-undo checkpoint from new active empty restart baseline. Zero-node material cards are saved; late-reset source setup covered; new save/open supersedes baseline. Native96-node reset/restart->0,two-material undo and later node301 recovery passed. Default trusted restore uses file-bound empty expectation;not full resident-model unload or in-flight crash certification."
+    },
+    {
+      "id": "gui_selection.check_gui_keywords",
+      "tool": "check_gui_keywords",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Actual native Keyword Check with contact excluded; complete report parsing, unchanged mesh, valid and missing-material/section synthetic cases verified; not solver validation"
+    },
+    {
+      "id": "gui_selection.check_gui_shell_quality",
+      "tool": "check_gui_shell_quality",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Actual native Model Checking: 13 selectable shell criteria; quad and triangle numeric/violation cases verified. Not full Keyword/Contact Check; dialog precision retained"
+    },
+    {
+      "id": "gui_selection.inspect_gui_menu",
+      "tool": "inspect_gui_menu",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Owned 4.13.4 native menu inventory: 448 tree records, exact paths and IDs; discovery does not certify functions"
+    },
+    {
+      "id": "gui_selection.combine_gui_selections",
+      "tool": "combine_gui_selections",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Explicit user-ID union/intersection/difference/xor; all four verified through visible native selection Explicit operands now use streamed geometry/selection verification without global20000 bound; native100000shell-mesh intersection passed."
+    },
+    {
+      "id": "gui_selection.save_gui_selection_buffer",
+      "tool": "save_gui_selection_buffer",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native buffer clear/reload verification; node slot1, shell slot3, part slot10 tested; model fingerprint bound Streamed whole-geometry identity replaces full snapshot;100000shell-mesh node Buffer save/clear/load and post-edit stale rejection passed."
+    },
+    {
+      "id": "gui_selection.load_gui_selection_buffer",
+      "tool": "load_gui_selection_buffer",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native selection replacement/readback including target switching; reject changed model signatures Streamed whole-geometry identity replaces full snapshot;100000shell-mesh node Buffer save/clear/load and post-edit stale rejection passed."
+    },
+    {
+      "id": "gui_selection.select_gui_nodes_by_plane",
+      "tool": "select_gui_nodes_by_plane",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Signed reference-coordinate distance, normalized normal, tolerance; band/positive/negative verified Large-model native bridge predicate with complete streamed geometry fingerprints; no global20000 model cap, at most20000 selected nodes per operation. Native100000shell fixture passed boundaries, inside/outside/empty and plane-side checks; changed-box recorded replay checked against independent exported NODE coordinates. Reference geometry only."
+    },
+    {
+      "id": "gui_selection.select_gui_entities",
+      "tool": "select_gui_entities",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native keyword/d3plot explicit, part-filter, whole, active-part and scoped-inverse selections use complete streamed geometry fingerprints and exact native selected IDs, preserving reference geometry/state/part visibility.100000shell native whole/large hidden parts/shared active nodes/inversion/empty scope passed; private solid d3plot over300000elements passed whole node/solid, hidden-part and selected-ID/field-CSV agreement. Whole/part command plans require exact set equivalence. Bulk selected-set guard1000000; explicit arguments/nonbulk fallback20000; no global model cap. Mixed standard shell/solid/beam, Blank, hidden-part selection and explicit display-setup replay passed 4.13.4. Before/after display-active descriptors checked. With inactive elements, native whole/part selection can omit hidden members: exact-ID fallback within20000 selected IDs is required; larger hidden selections reject before dispatch. This supersedes older blanket bulk/hidden-part claims. Deformed/pixel picking and physical alive/deletion classification remain unverified.",
+      "set_selection_scope": "set_ids selects union of current same-domain node/part/shell/solid/beam explicit lists in a keyword model. Native export resolution and selection share one request lock; full export I/O cost; union up to20000.30-step visible4.13.4 BySet-to-node-set/SPC changed-set replay,refreshed membership,dirty/checkpoint preservation,hidden entities,inversion and reopen passed. Missing/unknown variants and old bridges reject; no result association or Segment/Generate/General/Collect expansion."
+    },
+    {
+      "id": "gui_selection.select_gui_nodes_by_box",
+      "tool": "select_gui_nodes_by_box",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Reference-coordinate predicate followed by native ID selection/readback; not camera-space Area picking Large-model native bridge predicate with complete streamed geometry fingerprints; no global20000 model cap, at most20000 selected nodes per operation. Native100000shell fixture passed boundaries, inside/outside/empty and plane-side checks; changed-box recorded replay checked against independent exported NODE coordinates. Reference geometry only."
+    },
+    {
+      "id": "gui_selection.select_gui_nodes_by_sphere",
+      "tool": "select_gui_nodes_by_sphere",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Reference-coordinate distance predicate followed by native ID selection/readback; representative d3plot test at changed state passed. Not deformed coordinates or alive-only filtering. Large-model native bridge predicate with complete streamed geometry fingerprints; no global20000 model cap, at most20000 selected nodes per operation. Native100000shell fixture passed boundaries, inside/outside/empty and plane-side checks; changed-box recorded replay checked against independent exported NODE coordinates. Reference geometry only."
+    },
+    {
+      "id": "gui_selection.renumber_gui_entities",
+      "tool": "renumber_gui_entities",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "All node/shell/part IDs via native dialog and mapping log; coordinates/connectivity/parts and node-list sets checked; not every keyword reference"
+    },
+    {
+      "id": "workflow.quality_gates",
+      "tool": "run_workflow",
+      "status": "native_tested",
+      "sources": [
+        "guide-modelcheck",
+        "official-parametric-preprocessor"
+      ],
+      "scope": "Execution/check outcomes, automatic known-check gates, declarative predicates and threshold recording/replay. File-backend cases plus visible 4.13.4 allowed/blocked native edits verified by coordinates. Other versions and full workflow recovery not certified.",
+      "tested_profiles": [
+        "Python/PyDYNA synthetic file backends",
+        "4.13.4 Windows visible GUI"
+      ]
+    },
+    {
+      "id": "results.field_contracts",
+      "tool": "extract_native_fields",
+      "status": "implemented",
+      "sources": [
+        "official-scl-rev11",
+        "guide-post-semantics",
+        "library-lasso"
+      ],
+      "scope": "ResultSelection/SamplingSpec/FieldSpec metadata in native SCL and LASSO field/stress paths. No native-layer/reader-slot equivalence, dimension inference or arbitrary history meaning. Request/export/parser tests only; no added native numerical certification.",
+      "gui_scope": "gui_session_action or GUI workflow uses current staged d3plot without path/reopen/new process. Visible 4.13.4 solid six-stress/Mises and native strain/plastic-strain exports verified; state/geometry/selection/part flags preserved. Shared parser/contracts. GUI completion uses embedded Python; streaming geometry/visibility digest plus selected-ID snapshot; per-request limits remain, no new shell/tshell certification.",
+      "validity_scope": "Explicit raw/alive; LASSO MDLOPT2 positive material code=present,0=deleted. Native values remain SCL; 4.13.4 solid deletion/blank/all-deleted/replay/maximum spot verification. Other domains, media and old-build validity not certified. See docs/archive/2026-10/RESULT_VALIDITY.md.",
+      "native_point_scope": "Native solid2..8 reject before dispatch after visible4.13.4 returned point1 for point8. Native default/point1 and shell selectors remain; see docs/archive/2026-10/RESULT_VALIDITY.md. No silent reader fallback.",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "gui.transaction_scopes",
+      "tool": "select_gui_entities",
+      "status": "native_tested",
+      "sources": [
+        "guide-selection",
+        "guide-modelcheck"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native keyword/d3plot explicit, part-filter, whole, active-part and scoped-inverse selections use complete streamed geometry fingerprints and exact native selected IDs, preserving reference geometry/state/part visibility.100000shell native whole/large hidden parts/shared active nodes/inversion/empty scope passed; private solid d3plot over300000elements passed whole node/solid, hidden-part and selected-ID/field-CSV agreement. Whole/part command plans require exact set equivalence. Bulk selected-set guard1000000; explicit arguments/nonbulk fallback20000; no global model cap. Beam native acceptance, deformed/pixel picking and physical alive/deletion classification remain unverified."
+    },
+    {
+      "id": "gui_mesh.set_gui_node_coordinates",
+      "tool": "set_gui_node_coordinates",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "scope": "1..100 existing keyword nodes, absolute global XYZ with null axes preserved; native grouped translations, explicit tolerance, all-coordinate/topology and part-flag checks. Quality pass/failure, recording/parameter replay, checkpoint reopen/recovery, full XYZ and hidden-part/multiple-group cases verified. No CAD projection, load/material-axis updates or full Node Editing panel. Complete streamed topology/unrequested-coordinate digests plus requested coordinates; no global20000 bound.100000native-shell and over300000private-solid edit/save/reopen passed. Explicit correction limit100nodes; keyword references/quality remain separate.",
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ]
+    },
+    {
+      "id": "engineering.convert_history_units",
+      "tool": "convert_history_units",
+      "status": "implemented",
+      "sources": [
+        "nist-si-units",
+        "nist-si-prefixes"
+      ],
+      "backend": "explicit-unit-math",
+      "scope": "Declared scalar-history time/value conversion; exact rational factors, dimension checks and range/underflow guards. Synthetic truth tests; no native/solver unit inference or affine temperature conversion."
+    },
+    {
+      "id": "gui_quality.check_gui_solid_quality",
+      "tool": "check_gui_solid_quality",
+      "status": "native_tested",
+      "sources": [
+        "guide-modelcheck",
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Six native Hex8 criteria and per-criterion count/percent/zero-capture evidence. Optional native failed-user-ID capture validates counts/registry, exports criterion sets and returns their distinct union; explicitly overwrites Buffer1 and clears selection, preserves other slots. Noncontiguous ID localization and changed-threshold recording replay verified in 4.13.4. All-part flags restored; no inspection k exports. Other topologies/repair/solver validity remain outside scope."
+    },
+    {
+      "id": "workflow.preflight",
+      "tool": "inspect_workflow",
+      "status": "implemented",
+      "sources": [],
+      "scope": "Static workflow composition: routes/modules, signatures, explicit parameters, forward-reference rejection, deferred bindings. No native capability/session/model certification."
+    },
+    {
+      "id": "workflow.parameter_study",
+      "tool": "run_workflow_sweep",
+      "status": "native_tested",
+      "sources": [],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "scope": "1..20 explicit sequential cases. Fresh child jobs, explicit GUI baseline, failure stop and scalar/CSV summaries. Two synthetic visible 4.13.4 Hex8 translate/check/save/reopen cases and analytical tensile curves verified. No solver, DOE optimization, branching or crash resume."
+    },
+    {
+      "id": "presentation.native_movie",
+      "tool": "export_gui_animation",
+      "status": "native_tested",
+      "sources": [
+        "official-movie-tutorial"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "scope": "Visible Windows4.13.4 native H264 MP4; start1/step1 only, explicit fps/resolution and <=1800-frame/resource budget. Exact native log states and independently decoded count/rate/dimensions/duration required. ffprobe/ffmpeg validators required, no transcoding. Original current state restored; animation left stopped with output bounds; current display has no inferred fringe/layer/units. 57-state and3/4-frame recorded replay passed; arbitrary ranges/GIF/older versions/headless not certified."
+    },
+    {
+      "id": "presentation.native_curve_png",
+      "tool": "export_gui_curve_plot",
+      "status": "native_tested",
+      "sources": [
+        "local-Example3",
+        "guide-post-semantics"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "scope": "Explicit CSV XY columns -> one new native XYPlot/PNG plus per-curve float32 numeric readback. Single-curve API retained; optional additional_curves support overlays,unique ASCII legend labels and identical declared axis units. No conversion/sort/resampling; different lengths/X grids and hysteresis preserved.100000 samples/curve,500000 aggregate,10 curves,32-window resource bounds. Visible4.13.4 synthetic3-curve4/3/5-point overlay and nested-source replay4/5/5 passed; prior plot data,model inventory/state and input files preserved. No implicit solver extraction,arbitrary styling or full XYPlot management certification."
+    },
+    {
+      "id": "presentation.named_native_fringe",
+      "tool": "render_gui_field",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11",
+        "local-Example5",
+        "local-Example6",
+        "library-lasso"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "scope": "Visible4.13.4 named native field raw CSV/custom source buffer and PNG; explicit state/layer/units. Plain native result captions, model title preserved, default MinMax display averaging with explicit nodal/none. Raw entity samples stay unaveraged. Native solid Mises/pressure/mean stress and node magnitude crosschecks, fixed-range replay and managed-field movie passed; over300000-solid field-only path tested. New MinMax/None combo readback and three-frame MP4 passed. LASSO header prerequisites only. Shell/tshell nontrivial layers, rigid/deleted validity and frames remain unverified.",
+      "native_point_scope": "Native solid2..8 reject before dispatch after visible4.13.4 returned point1 for point8. Native default/point1 and shell selectors remain; see docs/archive/2026-10/RESULT_VALIDITY.md. No silent reader fallback.",
+      "validity_scope": "Explicit raw/alive. Static4.13.4 solid SCL values + LASSO physical deletion mask: native flags/CSV population/retained extrema/recording replay checked. Fixed-presentation excluded-buffer pixel invariance passed. Shell native verification uses an original known-truth synthetic binary; use the separate explicit PNG/FFmpeg method for physical movies; no node/tshell mask or old-build certification. Existing visibility budgets apply.",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "dpf.probe_dpf_runtime",
+      "tool": "probe_dpf_runtime",
+      "status": "implemented",
+      "sources": [
+        "official-dpf-lsdyna",
+        "official-dpf-lsdyna-results",
+        "official-dpf-lsdyna-beams",
+        "official-dpf-lsdyna-erosion",
+        "official-dpf-compatibility",
+        "official-dpf-licensing"
+      ],
+      "tested_profiles": [],
+      "scope": "Optional local in-process Entry DPF adapter; client0.16.1 diagnostic and synthetic field/protocol tests only. Server absent: real reader, operator licensing/version and numerical comparisons NOT certified. Explicit labels/time IDs/units; no native LS-PrePost substitution. See docs/archive/2026-10/DPF_INTEGRATION.md."
+    },
+    {
+      "id": "dpf.inspect_dpf_results",
+      "tool": "inspect_dpf_results",
+      "status": "implemented",
+      "sources": [
+        "official-dpf-lsdyna",
+        "official-dpf-lsdyna-results",
+        "official-dpf-lsdyna-beams",
+        "official-dpf-lsdyna-erosion",
+        "official-dpf-compatibility",
+        "official-dpf-licensing"
+      ],
+      "tested_profiles": [],
+      "scope": "Optional local in-process Entry DPF adapter; client0.16.1 diagnostic and synthetic field/protocol tests only. Server absent: real reader, operator licensing/version and numerical comparisons NOT certified. Explicit labels/time IDs/units; no native LS-PrePost substitution. See docs/archive/2026-10/DPF_INTEGRATION.md."
+    },
+    {
+      "id": "dpf.export_dpf_result",
+      "tool": "export_dpf_result",
+      "status": "implemented",
+      "sources": [
+        "official-dpf-lsdyna",
+        "official-dpf-lsdyna-results",
+        "official-dpf-lsdyna-beams",
+        "official-dpf-lsdyna-erosion",
+        "official-dpf-compatibility",
+        "official-dpf-licensing"
+      ],
+      "tested_profiles": [],
+      "scope": "Optional local in-process Entry DPF adapter; client0.16.1 diagnostic and synthetic field/protocol tests only. Server absent: real reader, operator licensing/version and numerical comparisons NOT certified. Explicit labels/time IDs/units; no native LS-PrePost substitution. See docs/archive/2026-10/DPF_INTEGRATION.md."
+    },
+    {
+      "id": "common.measure_gui_geometry",
+      "tool": "measure_gui_geometry",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "guide-common-measure",
+        "guide-common-ident"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native coordinates/distance/global-axis height/3D3-node and4-node angles/3-point circle radius and logged center. Keyword truth box, independent coordinate checks, preservation, collinear precondition and parameter replay passed; private d3plot current-state coordinates/distance passed with tail IDs and family hash checks. Active model tokens avoid stale model0. Projected angles uninterpreted; complete F4/F5 controls and annotation lifecycle remain open."
+    },
+    {
+      "id": "common.set_gui_entity_visibility",
+      "tool": "set_gui_entity_visibility",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "guide-common-blank"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows maximized visible GUI"
+      ],
+      "scope": "Standard shell/solid/beam/element hide/show/isolate/reverse/owned restore; exact binary display-flag and geometry/state/part checks. Native 49-operation synthetic/mixed/private-result workflow, stale-restore rejection and managed replay passed. Protocol4 uses native keyword beam endpoints after array-binding heap faults; full export cost on beam-containing structural reads. Node glyphs/special entities/physical erosion remain open. One-million readback and 20000 explicit transition guards are not size certification. See docs/archive/2026-10/GUI_VISIBILITY.md."
+    },
+    {
+      "id": "gui_entities.create_gui_entity_set",
+      "tool": "create_gui_entity_set",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "library-pydyna",
+        "keyword-r16-element-sets"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native controlled fragment import of node/part LIST sets from IDs or owned current-model selection jobs; create/replace members, preserve DA/solver/ITS, collision/conflict rejection, exact native saved cards and streamed mesh/scene checks. 4.13.4 mixed standard elements, parameterized replay and reopen passed. At most20000 members, ASCII names, standalone decks; no arbitrary set variants/Include/full-panel certification.",
+      "element_list_scope": "Shell/Solid/Beam explicit-list create/query; separate native layouts and typed user-ID checks.27-step visible4.13.4,12 sparse members/domain,scene preservation,per-domain SID namespace,rejections,recorded changed-member/SID replay and native reopen passed. Element-list replace_members,Generate/General/Collect,Discrete/Seatbelt/ThickShell and solver physics remain outside this acceptance."
+    },
+    {
+      "id": "gui_entities.inspect_gui_entity_sets",
+      "tool": "inspect_gui_entity_sets",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "library-pydyna",
+        "keyword-r16-element-sets"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native full keyword export with node/part LIST inventory and paged member IDs; typed card parser handles fixed10-column/CSV lists without dropping members. Display/mesh/state checked. Full-export I/O cost; unsupported variants reported, not expanded. Also native Segment inventory and paged directed connectivity, including triangle padding and two-node edges, passed.",
+      "element_list_scope": "Shell/Solid/Beam explicit-list create/query; separate native layouts and typed user-ID checks.27-step visible4.13.4,12 sparse members/domain,scene preservation,per-domain SID namespace,rejections,recorded changed-member/SID replay and native reopen passed. Element-list replace_members,Generate/General/Collect,Discrete/Seatbelt/ThickShell and solver physics remain outside this acceptance."
+    },
+    {
+      "id": "gui_entities.create_gui_spc",
+      "tool": "create_gui_spc",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native SPC_SET and per-node SPC_NODE_ID with explicit six binary DOFs; node-list constraint IDs allocated consecutively in sorted node order and returned. IDs, coordinates, targets and supported SPC overlap checked. Global coordinate native create/replay/save/reopen passed. Nonzero coordinate references have code checks but not native certification; no rigid/material/solver validity claim, no prescribed motion/pressure/nonreflecting support.",
+      "conflict_scope": "Parsed global prescribed motions and ordinal NODE TC/RC now participate in conflicts, in addition to existing SPC checks. No complete material/rigid/CNRB compatibility certification."
+    },
+    {
+      "id": "gui_entities.create_gui_segment_set",
+      "tool": "create_gui_segment_set",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Selection-bound native import/readback for conforming Hex8/Tet4 exterior, shell faces and XY edges, normal filtering/reverse, global topology ownership, preserved mesh/scene, replay and reopen. Native shell example Quad4; Tri3 geometric path not separately certified. Max20000 requested cells/created segments; no nonconforming intersections or pressure/NR/solver certification."
+    },
+    {
+      "id": "gui_boundaries.create_gui_segment_pressure",
+      "tool": "create_gui_segment_pressure",
+      "status": "native_tested",
+      "sources": [
+        "keyword-r11-boundaries",
+        "keyword-r16-boundaries",
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native DEFINE_CURVE and Segment-set pressure/named-ID loads; explicit unit dimensions, monotonic time, SID/curve-table-function/load-ID checks and reference normal sign report. Native readback, changed-scale replay and reopen passed for3D faces and2D continuum edges. No inferred model units, general function pressure, complete overlap detection or solver follower-response certification."
+    },
+    {
+      "id": "gui_boundaries.create_gui_nonreflecting_boundary",
+      "tool": "create_gui_nonreflecting_boundary",
+      "status": "native_tested",
+      "sources": [
+        "keyword-r11-boundaries",
+        "keyword-r16-boundaries",
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible GUI"
+      ],
+      "scope": "Native3D Segment and2D modern negative-SID or legacy ordered two-node-set routes; documented targetsR11..16, unique exterior ownership,2D continuum formulation/order, namespace and overlap rejection, native endpoint order and reopen. Legacy2D requires explicit allocation start and default enabled waves. LSPP ingestion evidence only; no executed LS-DYNA/absorption/material/DR/stability certification."
+    },
+    {
+      "id": "results.physical_validity",
+      "tool": "inspect_result_validity",
+      "status": "native_tested",
+      "sources": [
+        "official-binary-database-mdlopt2",
+        "library-lasso"
+      ],
+      "verification": "LASSO2.0.4 public solid MDLOPT2 mask and original synthetic shell mask; sparse/rigid-layout synthetic negatives; normalized NPZ checked after save. This tool reads physical tables, not GUI Blank; no beam/tshell/adaptive/SPH runtime certification.",
+      "scope": "Explicit saved element deletion only; max1m state/entity pairs; missing masks/adaptive epochs reject; see docs/archive/2026-10/RESULT_VALIDITY.md",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "media.physical_field_movie",
+      "tool": "export_gui_field_animation",
+      "status": "native_tested",
+      "sources": [
+        "official-scl-rev11",
+        "library-lasso",
+        "official-binary-database-mdlopt2"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "verification": "Visible4.13.4 public solid native PNG states1/8/16 with5664/5405/5050 retained entities; FFmpeg5FPS640x4803frames/full decode; four-step recording replay with2states; state/manual Blank/fringe restoration and source identities checked. See docs/archive/2026-10/FIELD_MOVIES.md.",
+      "scope": "Requires current verified alive solid/shell fringe and explicit fixed bounds. ALL alive entities in selected parts per frame; uniform FPS, no physical-time resampling. Explicit FFmpeg encoder, not native Movie command. Shell has an explicitly synthetic known-truth native case; other builds/headless remain unverified and all-deleted frames reject.",
+      "shell_validity_evidence": "Visible4.13.4 original constructed shell d3plot (not solver output): sparse IDs, three points/states,9 raw->6 retained stress rows, high deleted stress excluded, counts3/2/1, empty subset/empty render rejection, native PNG and explicit FFmpeg movie. tools/run_shell_validity_acceptance.py; other builds/adaptive/SPH/beam/tshell not certified."
+    },
+    {
+      "id": "selection.shell_topology",
+      "tool": "select_gui_shell_topology",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "guide-selection"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "verification": "Visible4.13.4 original Tri3/Quad4 node-ring adjacency, shared-edge local unoriented-angle propagation, hidden part/Blank blockers, hidden-seed rejection, reversed normals, Segment/pressure recorded angle replay and keyword reopen passed.",
+      "scope": "Keyword visible shells only; 1m reference/selection resource budget is not a large-scope runtime certificate. Leaves propagation/adaptive/3dsurf off. No result/adaptive/high-order/general nonmanifold certification. docs/archive/2026-10/TOPOLOGY_SELECTION.md"
+    },
+    {
+      "id": "mesh.node_replacement",
+      "tool": "replace_gui_node",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13"
+      ],
+      "verification": "Windows4.13.4 visible maximized:26 recorded checks on original Tri3/Quad4 and Hex8 fixtures; native replacement, supported Node/Segment/SPC repair, constraint-ID preservation, topology change, parameter replay, source unchanged, native reopen and pre-edit collapse/conflict/unsupported-reference rejection.",
+      "scope": "Directed existing-node replacement; native Replace + targeted fresh-copy reference patch + native reopen. Complete snapshot limit20000; requires pinned PyDYNA. Include/parameter/other element families and known unsupported direct-node references reject. Part flags preserved, selection cleared, full scene/large model/solver/other versions not certified. docs/archive/2026-10/NODE_REPLACEMENT.md"
+    },
+    {
+      "id": "automation.activate_gui_model",
+      "tool": "activate_gui_model",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible maximized GUI"
+      ],
+      "scope": "Activate a unique managed resident keyword/d3plot by staged source or owned file-verified checkpoint alias. Native select uses refreshed row position; keyword memory saved before/after; source/type/list checked; managed selection/field caches invalidated. No reopen/unload. Active recordings reject; no all-model scene/crash or old-version/headless certification.",
+      "validation": "Independent synthetic A/B edits retained across switches; changed source paths after save resolved; result->keyword->result using official general d3plot; old buffer/unmanaged input/recording rejection; originals unchanged."
+    },
+    {
+      "id": "automation.unload_gui_model",
+      "tool": "unload_gui_model",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible maximized GUI"
+      ],
+      "scope": "Unload one known resident model with an explicit distinct managed survivor. Saves keyword memory during preparation, verifies unique native display number, exactly one removed list entry and survivor reactivation. Retains removed keyword checkpoint; no source files deleted. Recording/uncertainty/ambiguous ownership reject. General replace/attach, full scene/crash recovery, old versions and headless remain separate. Keyword survivor must complete a source/count/file-bound post-removal export; failure preserves the pre-removal checkpoint and verified removal fact.",
+      "validation": "Synthetic A/B/C edits plus official general d3plot: inactive A then sparse-number B unload, checkpoint reopen with edited node, active restored A unload, result unload, survivor C edit retained, input family SHA-256 unchanged. Relative beam export replaced by absolute path; native export aliases require pre-export source and file-bound identity. Post-removal guard:18-case general/beam replacement regression passed; official angular-shell expected-failure plus explicit fresh-process checkpoint recovery/card preservation passed.716 unit/integration tests passed.",
+      "result_pair_scope": "Result-to-result removal uses a verified resident keyword intermediary before reactivating the requested result; absent intermediary rejects before removal. Explicit replacement creates an intermediary. Part of the visible general-to-beam replacement matrix; no general native stability guarantee.",
+      "known_limitations": "NATIVE-REPLACE-001 remains unresolved: native angular-shell save can exit after removal even through GUI without redundant reselection. The post-removal export gate now reports failure inside unload/replacement. No automatic retry/restart or general stability guarantee."
+    },
+    {
+      "id": "automation.replace_gui_model",
+      "tool": "replace_gui_model",
+      "status": "native_tested",
+      "sources": [
+        "official-2026r1-guide",
+        "local-custom-05"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible maximized GUI"
+      ],
+      "scope": "Explicit same-process keyword/result replacement: saved keyword memory, verified new input before old removal, result-mode keyword staging and cleanup, remaining-model identity checks. Four kind combinations, explicit empty and unexpected-empty rejection, independent edited keeper and checkpoint recovery passed. No association, multi-model recordings, full scene/crash recovery, old-version or headless certification. Keyword survivor must complete a source/count/file-bound post-removal export; failure preserves the pre-removal checkpoint and verified removal fact.",
+      "validation": "tools/run_model_replacement_acceptance.py:18-case matrix with official general/beam results. tools/run_stale_model_regression.py:public bird 2957nodes/3005elements/1keyword state, stale-result failure rejected and explicit replacement verified. Raw input families unchanged. Post-removal guard:18-case general/beam replacement regression passed; official angular-shell expected-failure plus explicit fresh-process checkpoint recovery/card preservation passed.716 unit/integration tests passed.",
+      "known_limitations": "NATIVE-REPLACE-001 remains unresolved: native angular-shell save can exit after removal even through GUI without redundant reselection. The post-removal export gate now reports failure inside unload/replacement. No automatic retry/restart or general stability guarantee."
+    },
+    {
+      "id": "model.create_gui_prescribed_motion",
+      "tool": "create_gui_prescribed_motion",
+      "status": "native_tested",
+      "sources": [
+        "keyword-r16-prescribed-motion",
+        "official-motion-shell-example",
+        "library-pydyna"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible maximized GUI"
+      ],
+      "scope": "Global NODE_ID/SET_ID motion; x/y/z/rx/ry/rz, displacement/velocity/acceleration, declared units/radians, new/reused time curves, explicit shared-group append, node selection dependencies and parameter replay. SPC/motion/inline NODE TC-RC and node-set-change checks. No rigid/local/vector/adaptive/solver or general lifecycle certification.",
+      "validation": "Synthetic33-step workflow with16motion rows including partial-import rejection/restart recovery; official6node/2shell8-case fresh-process acceptance. Same-session public replacement remains failed separately."
+    },
+    {
+      "id": "model.create_gui_nodal_load",
+      "tool": "create_gui_nodal_load",
+      "status": "native_tested",
+      "sources": [
+        "official-loadpt-panel",
+        "library-pydyna",
+        "official-example11-nodal-force"
+      ],
+      "tested_profiles": [
+        "4.13.4 Windows visible maximized GUI"
+      ],
+      "scope": "Global nodal force/moment x/y/z/rx/ry/rz; explicit units, per_node SET linkage or total_equal frozen POINT distribution, selection dependencies, curve creation/reuse, overlap review and intentional superposition. Mesh/display/cards preserved; explicit fresh-process reopen. No follower/local/rigid/load-ID variant or solver certification.",
+      "validation": "tools/run_nodal_load_acceptance.py synthetic mixed shell/solid/beam full workflow passed, including parameter replay with changed node count and load curve; real native numeric/card checks. Full official Example11 beam+mass load/reopen regression and mass-only selection/set/load/parameter replay/reopen passed. docs/archive/2026-10/MASS_PRESERVATION.md",
+      "known_limitations": "Standard ELEMENT_MASS supported for structural preservation; mass glyph display, inertia/other auxiliary families, follower/local/rigid loads remain unverified. Full display proof is null when auxiliary glyph flags are unavailable."
+    }
+  ],
+  "native_reference_builds": [
+    "4.8.0.1",
+    "4.10.0.1",
+    "4.13.0.1",
+    "4.13.4 Windows GUI (v0.3 scoped validation)"
+  ],
+  "coverage_note": "See docs/archive/2026-10/COVERAGE.md and docs/archive/2026-10/PYDYNA_INTEGRATION.md. Catalog entries and source reading are not complete functional coverage."
+}
