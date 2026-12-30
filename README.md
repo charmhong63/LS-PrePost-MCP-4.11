@@ -1,5 +1,7 @@
 # LS-PrePost MCP · 4.11
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 在 Windows 上通过 MCP 操作 **Ansys 2024 R2 自带的 LS-PrePost 4.11**。可以检查 K 文件、读取 d3plot、导出 von Mises 云图和逐单元 CSV，也可以在同一个 GUI 窗口中连续操作。
 
 ![开孔板合成应力场，第 3 态](docs/plate.png)
@@ -84,4 +86,13 @@ uv run --frozen python -m pytest -q
 
 实测构建为 LS-PrePost 4.11.3，Windows 文件和产品版本为 4.11.0.1。其他构建与工具目录中的全部操作尚未逐项验证。仅加载可信的输入和脚本。程序以当前用户权限运行。
 
-基于 [lwz20210407/LS-PrePost-MCP](https://github.com/lwz20210407/LS-PrePost-MCP/tree/913bb5e655dcaae3c833044e40c045a085d39a25) 的独立适配版，保留上游运行源码和第三方许可。入口为 [serve_411.py](tools/serve_411.py)。不附带 Ansys 软件或许可证。详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE.md)。
+基于 [lwz20210407/LS-PrePost-MCP](https://github.com/lwz20210407/LS-PrePost-MCP/tree/913bb5e655dcaae3c833044e40c045a085d39a25) 的独立适配版，保留上游运行源码和第三方许可。入口为 [serve_411.py](tools/serve_411.py)。不附带 Ansys 软件或许可证。
+
+## 开源协议
+
+本项目基于 **[MIT License](LICENSE)** 开源，欢迎自由使用、修改与分发，保留原始版权与许可声明即可。
+
+- 4.11 适配层、应力云图与 GUI 启动器等新增代码：`Copyright (c) 2026 charmhong63`（MIT）
+- 上游运行源码（`src/ls_prepost_mcp`）：`Copyright (c) 2026 LS-PrePost-MCP contributors`（MIT）
+- 第三方许可与来源声明（含 Apache-2.0 的命令目录 `third_party/cfile-support/LICENSE`）：见 [NOTICE.md](NOTICE.md)
+- 本项目不附带、也不授予任何 Ansys / LS-PrePost 软件及其商业许可证使用权。
