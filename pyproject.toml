@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ls-prepost-mcp-411"
 version = "0.1.0"
-description = "Windows MCP adapter for LS-PrePost 4.11 with verified contour and GUI workflows"
+description = "Windows LS-PrePost 4.11 MCP adapter (based on lwz20210407/LS-PrePost-MCP) with verified contour and GUI workflows"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE.md", "third_party/cfile-support/LICENSE"]
@@ -27,6 +27,7 @@ dpf = ["ansys-dpf-core==0.16.1"]
 [project.urls]
 Homepage = "https://github.com/charmhong63/LS-PrePost-MCP-4.11"
 Repository = "https://github.com/charmhong63/LS-PrePost-MCP-4.11"
+Upstream = "https://github.com/lwz20210407/LS-PrePost-MCP"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.11"]

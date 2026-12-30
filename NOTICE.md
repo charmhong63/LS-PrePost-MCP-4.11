@@ -2,10 +2,10 @@
 
 ## Windows 4.11 distribution
 
-This repository is licensed under the [MIT License](LICENSE).
+This repository is derived from **[lwz20210407/LS-PrePost-MCP](https://github.com/lwz20210407/LS-PrePost-MCP)** and licensed under the [MIT License](LICENSE).
 
-- Upstream runtime under `src/ls_prepost_mcp` and `tools/synthetic_shell_result.py` is included from [lwz20210407/LS-PrePost-MCP at 913bb5e](https://github.com/lwz20210407/LS-PrePost-MCP/tree/913bb5e655dcaae3c833044e40c045a085d39a25) under the [MIT License](LICENSE) (`Copyright (c) 2026 LS-PrePost-MCP contributors`).
-- The Windows LS-PrePost 4.11 launcher, compatibility policy, stress renderer, GUI helper, setup scripts, Windows batch entrypoints, documentation and adapter tests are original additions licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 charmhong63`).
+- **Upstream source (`https://github.com/lwz20210407/LS-PrePost-MCP`)**: The Python runtime under `src/ls_prepost_mcp/` and `tools/synthetic_shell_result.py` are included from [lwz20210407/LS-PrePost-MCP at commit `913bb5e655dcaae3c833044e40c045a085d39a25`](https://github.com/lwz20210407/LS-PrePost-MCP/tree/913bb5e655dcaae3c833044e40c045a085d39a25) under the [MIT License](LICENSE) (`Copyright (c) 2026 LS-PrePost-MCP contributors`).
+- **Local 4.11 additions**: `tools/serve_411.py`, `tools/stress_411.py`, `tools/fringe_411.py`, `tools/gui_411.py`, `tools/setup_411.py`, `tools/smoke_411.py`, `tools/demo_411.py`, `tests/test_profile411.py`, `tests/test_examples.py`, `Install-4.11.cmd`, `Start-GUI-4.11.cmd`, and the 4.11 README/documentation are original additions for Windows LS-PrePost 4.11, licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 charmhong63`).
 
 The upstream notices follow. No Ansys software, vendor binaries or customer models are included.
 
